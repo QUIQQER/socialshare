@@ -107,7 +107,7 @@
                     </conf>
 
                     <conf name="general.standardImage">
-                        <type><![CDATA[bool]]></type>
+                        <type><![CDATA[string]]></type>
                     </conf>
                     <conf name="general.showLabel">
                         <type><![CDATA[bool]]></type>
