@@ -121,7 +121,7 @@ class EventHandler
         if (is_string($socialUrl) && $socialUrl !== '') {
             $url = $socialUrl;
         } else {
-            $url = $baseurl . $Site->getUrlRewritten();
+            $url = self::createAbsoluteUrl($baseurl, $Site->getUrlRewritten());
         }
 
         $Template->extendHeader(self::createMetaTag('property', 'og:url', $url));
@@ -213,8 +213,8 @@ class EventHandler
             // @todo Projekt Social Icon definieren
         }
 
-        if ($image !== '' && !str_starts_with($image, 'http://') && !str_starts_with($image, 'https://')) {
-            $image = rtrim($baseurl, '/') . '/' . ltrim($image, '/');
+        if ($image !== '') {
+            $image = self::createAbsoluteUrl($baseurl, $image);
         }
 
         if ($image !== '') {
@@ -265,6 +265,18 @@ class EventHandler
         if (is_string($twitterCreator) && $twitterCreator !== '') {
             $Template->extendHeader(self::createMetaTag('name', 'twitter:creator', $twitterCreator));
         }
+    }
+
+    /**
+     * Prefix a path with the base URL unless it already is an absolute URL
+     */
+    public static function createAbsoluteUrl(string $baseUrl, string $url): string
+    {
+        if (str_starts_with($url, 'http://') || str_starts_with($url, 'https://')) {
+            return $url;
+        }
+
+        return rtrim($baseUrl, '/') . '/' . ltrim($url, '/');
     }
 
     /**
