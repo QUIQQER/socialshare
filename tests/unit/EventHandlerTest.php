@@ -44,6 +44,57 @@ class EventHandlerTest extends TestCase
         yield 'no description' => [false, null, '', ''];
     }
 
+    /**
+     * @return iterable<string, array{string, string, string}>
+     */
+    public static function absoluteUrlProvider(): iterable
+    {
+        yield 'path with leading slash' => [
+            'https://www.example.com',
+            '/category/page',
+            'https://www.example.com/category/page'
+        ];
+        yield 'path without leading slash' => [
+            'https://www.example.com',
+            'category/page',
+            'https://www.example.com/category/page'
+        ];
+        yield 'start page' => [
+            'https://www.example.com',
+            '/',
+            'https://www.example.com/'
+        ];
+        yield 'base URL with trailing slash' => [
+            'https://www.example.com/',
+            '/category/page',
+            'https://www.example.com/category/page'
+        ];
+        yield 'base URL with port' => [
+            'https://www.example.com:8443',
+            '/category/page',
+            'https://www.example.com:8443/category/page'
+        ];
+        yield 'already absolute https URL' => [
+            'https://www.example.com',
+            'https://www.example.com/category/page',
+            'https://www.example.com/category/page'
+        ];
+        yield 'already absolute http URL' => [
+            'https://www.example.com',
+            'http://other.example.com/category/page',
+            'http://other.example.com/category/page'
+        ];
+    }
+
+    #[DataProvider('absoluteUrlProvider')]
+    public function testAbsoluteUrlDoesNotDuplicateTheHost(
+        string $baseUrl,
+        string $url,
+        string $expected
+    ): void {
+        self::assertSame($expected, EventHandler::createAbsoluteUrl($baseUrl, $url));
+    }
+
     #[DataProvider('descriptionProvider')]
     public function testSocialDescriptionFallback(
         mixed $socialDescription,
