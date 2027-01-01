@@ -27,10 +27,17 @@ class EventHandlerTest extends TestCase
     {
         yield 'German' => ['de', 'de_DE'];
         yield 'English' => ['en', 'en_US'];
+        yield 'Spanish' => ['es', 'es_ES'];
+        yield 'French' => ['fr', 'fr_FR'];
+        yield 'Italian' => ['it', 'it_IT'];
+        yield 'Dutch' => ['nl', 'nl_NL'];
         yield 'Polish' => ['pl', 'pl_PL'];
+        yield 'Portuguese' => ['pt', 'pt_PT'];
+        yield 'uppercase language' => ['FR', 'fr_FR'];
+        yield 'regional French' => ['fr-ca', 'fr_CA'];
         yield 'hyphenated locale' => ['en-gb', 'en_GB'];
         yield 'underscored locale' => ['pt_BR', 'pt_BR'];
-        yield 'unsupported bare language' => ['fr', ''];
+        yield 'unsupported bare language' => ['zz', ''];
     }
 
     /**
