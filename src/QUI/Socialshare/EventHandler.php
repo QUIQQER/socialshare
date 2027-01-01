@@ -362,7 +362,12 @@ class EventHandler
         return match (strtolower($language)) {
             'de' => 'de_DE',
             'en' => 'en_US',
+            'es' => 'es_ES',
+            'fr' => 'fr_FR',
+            'it' => 'it_IT',
+            'nl' => 'nl_NL',
             'pl' => 'pl_PL',
+            'pt' => 'pt_PT',
             default => ''
         };
     }
